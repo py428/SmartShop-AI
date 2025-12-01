@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  smartshop-ai:
+    build: .
+    ports:
+      - "7860:7860"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - ELEVEN_API_KEY=${ELEVEN_API_KEY}
+      - RAPIDAPI_KEY=${RAPIDAPI_KEY}
+      - AMAZON_AFFILIATE_TAG=${AMAZON_AFFILIATE_TAG}
+      - PRODUCT_NICHE=${PRODUCT_NICHE:-tech-gadgets}
+    volumes:
+      - ./sessions:/app/sessions
+    restart: unless-stopped
